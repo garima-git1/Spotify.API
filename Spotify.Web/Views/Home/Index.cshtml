@@ -1,0 +1,522 @@
+﻿<!-- Views/Home/Index.cshtml -->
+@using Microsoft.AspNetCore.Http
+<link href="~/css/dashboard.css" rel="stylesheet" />
+
+<div class="dashboard">
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <div id="searchResults"
+             class="search-results">
+        </div>
+        <div class="dashboard-section">
+            <h1 class="welcome-text">
+                Welcome to Spotify 🎵
+            </h1>
+        </div>
+        <!-- Bottom Music Player -->
+
+        <div class="music-player" id="musicPlayer">
+
+            <!-- Left -->
+
+            <div class="player-left">
+
+                <img src="~/images/song1.jpg"
+                     id="playerImage"
+                     class="player-image" />
+
+                <div>
+
+                    <h4 id="playerSongName">
+                        No Song
+                    </h4>
+
+                    <p id="playerArtistName">
+                        Artist
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Center -->
+
+            <div class="player-center">
+
+                <div class="controls">
+
+                    <button onclick="previousSong()" class="control-btn">
+                        ⏮
+                    </button>
+
+                    <button onclick="togglePlay()"
+                            class="play-main-btn"
+                            id="playPauseBtn">
+                        ⏸
+                    </button>
+
+                    <button onclick="nextSong()" class="control-btn">
+                        ⏭
+                    </button>
+
+                </div>
+
+                <div class="progress-container">
+                    <div class="volume-container">
+
+                        <button id="muteBtn"
+                                class="mute-btn">
+
+                            🔊
+
+                        </button>
+
+                        <input type="range"
+                               id="volumeBar"
+                               min="0"
+                               max="100"
+                               value="100">
+
+                    </div>
+                    <span id="currentTime">0:00</span>
+
+                    <input type="range"
+                           id="progressBar"
+                           value="0"
+                           min="0"
+                           max="100" />
+
+                    <span id="duration">0:00</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Trending Songs -->
+        <div class="dashboard-section">
+            <div class="section-header">
+
+                <h2>Trending Songs</h2>
+
+                <div class="nav-buttons">
+                    <button onclick="slideLeft('trendingSlider')" class="nav-btn">❮</button>
+                    <button onclick="slideRight('trendingSlider')" class="nav-btn">❯</button>
+                </div>
+
+            </div>
+            <div class="slider-wrapper">
+
+                <div class="slider-container" id="trendingSlider">
+
+                    <div class="song-card">
+                        <div class="heart-btn"
+                             data-song-id="1"
+                             onclick="toggleFavorite(this,1)">
+
+                            ♡
+
+                        </div>
+                        <img src="~/images/song1.jpg" class="song-image" />
+                        <h3>Shape Of You</h3>
+                        <p>Ed Sheeran</p>
+                        <button class="play-btn" onclick="playSong('/songs/song1.mp3', 'Shape Of You', 'Ed Sheeran', '/images/song1.jpg')">
+                            ▶ Play
+                        </button>
+                    </div>
+
+                    <div class="song-card">
+                        <div class="heart-btn"
+                             data-song-id="2"
+                             onclick="toggleFavorite(this,2)">
+
+                            ♡
+
+                        </div>
+                        <img src="~/images/song2.jpg" class="song-image" />
+                        <h3>Perfect</h3>
+                        <p>Ed Sheeran</p>
+                        <button class="play-btn" onclick="playSong('/songs/song2.mp3', 'Perfect', 'Ed Sheeran', '/images/song2.jpg')">
+                            ▶ Play
+                        </button>
+                    </div>
+
+                    <div class="song-card">
+                        <div class="heart-btn"
+                             data-song-id="3"
+                             onclick="toggleFavorite(this,3)">
+
+                            ♡
+
+                        </div>
+                        <img src="~/images/song3.jpg" class="song-image" />
+                        <h3>Believer</h3>
+                        <p>Imagine Dragons</p>
+                        <button class="play-btn" onclick="playSong('/songs/song3.mp3', 'Believer', 'Imagine Dragons', '/images/song3.jpg')">▶ Play</button>
+                    </div>
+
+                    <div class="song-card">
+                        <div class="heart-btn"
+                             data-song-id="4"
+                             onclick="toggleFavorite(this,4)">
+
+                            ♡
+
+                        </div>
+                        <img src="~/images/song4.jpg" class="song-image" />
+                        <h3>Blinding Lights</h3>
+                        <p>The Weeknd</p>
+                        <button class="play-btn" onclick="playSong('/songs/song4.mp3', 'Blinding Lights', 'The Weeknd', '/images/song4.jpg')">▶ Play</button>
+                    </div>
+
+                    <div class="song-card">
+                        <div class="heart-btn"
+                             data-song-id="5"
+                             onclick="toggleFavorite(this,5)">
+
+                            ♡
+
+                        </div>
+                        <img src="~/images/song5.jpg" class="song-image" />
+                        <h3>Closer</h3>
+                        <p>Chainsmokers</p>
+                        <button class="play-btn" onclick="playSong('/songs/song5.mp3', 'Closer', 'Chainsmokers', '/images/song5.jpg')">▶ Play</button>
+                    </div>
+
+                    <div class="song-card">
+                        <div class="heart-btn"
+                             data-song-id="6"
+                             onclick="toggleFavorite(this,6)">
+
+                            ♡
+
+                        </div>
+                        <img src="~/images/song6.jpg" class="song-image" />
+                        <h3>Faded</h3>
+                        <p>Alan Walker</p>
+                        <button class="play-btn" onclick="playSong('/songs/song6.mp3', 'Faded', 'Alan Walker', '/images/song6.jpg')">▶ Play</button>
+                    </div>
+
+                    <div class="song-card">
+                        <div class="heart-btn"
+                             data-song-id="7"
+                             onclick="toggleFavorite(this,7)">
+
+                            ♡
+
+                        </div>
+                        <img src="~/images/song7.jpg" class="song-image" />
+                        <h3>Attention</h3>
+                        <p>Charlie Puth</p>
+                        <button class="play-btn" onclick="playSong('/songs/song7.mp3', 'Attention', 'Charlie Puth', '/images/song7.jpg')">▶ Play</button>
+                    </div>
+
+                    <div class="song-card">
+                        <div class="heart-btn"
+                             data-song-id="8"
+                             onclick="toggleFavorite(this,8)">
+
+                            ♡
+
+                        </div>
+                        <img src="~/images/song8.jpg" class="song-image" />
+                        <h3>Levitating</h3>
+                        <p>Dua Lipa</p>
+                        <button class="play-btn" onclick="playSong('/songs/song8.mp3', 'Levitating', 'Dua Lipa', '/images/song8.jpg')">▶ Play</button>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Recently Played -->
+
+        <div class="dashboard-section"
+             id="recentlyPlayedSection">
+
+            <div class="section-header">
+
+                <h2>Recently Played</h2>
+
+                <div class="nav-buttons">
+
+                    <button onclick="slideLeft('recentSlider')"
+                            class="nav-btn">
+
+                        ❮
+
+                    </button>
+
+                    <button class="clear-recent-btn"
+                            onclick="clearRecentlyPlayed()">
+
+                        Clear
+
+                    </button>
+
+                    <button onclick="slideRight('recentSlider')"
+                            class="nav-btn">
+
+                        ❯
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="slider-wrapper">
+
+                <div class="slider-container"
+                     id="recentlyPlayedSlider">
+                </div>
+
+            </div>
+
+        </div>
+        <!-- Most Played -->
+        <div class="dashboard-section">
+            <div class="section-header">
+
+                <h2>Most Played</h2>
+
+                <div class="nav-buttons">
+                    <button onclick="slideLeft('mostPlayedSlider')" class="nav-btn">❮</button>
+                    <button onclick="slideRight('mostPlayedSlider')" class="nav-btn">❯</button>
+                </div>
+
+            </div>
+            <div class="slider-wrapper">
+
+                <div class="slider-container" id="mostPlayedSlider">
+
+                    <div class="song-card">
+                        <div class="heart-btn"
+                             data-song-id="9"
+                             onclick="toggleFavorite(this,9)">
+
+                            ♡
+
+                        </div>
+                        <img src="~/images/song9.jpg" class="song-image" />
+                        <h3>Senorita</h3>
+                        <p>Shawn Mendes</p>
+                        <button class="play-btn" onclick="playSong('/songs/song9.mp3', 'Senorita', 'Shawn Mendes', '/images/song9.jpg')">▶ Play</button>
+                    </div>
+
+                    <div class="song-card">
+                        <div class="heart-btn"
+                             data-song-id="10"
+                             onclick="toggleFavorite(this,10)">
+
+                            ♡
+
+                        </div>
+                        <img src="~/images/song10.jpg" class="song-image" />
+                        <h3>Memories</h3>
+                        <p>Maroon 5</p>
+                        <button class="play-btn" onclick="playSong('/songs/song10.mp3', 'Memories', 'Maroon 5', '/images/song10.jpg')">▶ Play</button>
+                    </div>
+
+                    <div class="song-card">
+                        <div class="heart-btn"
+                             data-song-id="1"
+                             onclick="toggleFavorite(this,1)">
+
+                            ♡
+
+                        </div>
+                        <img src="~/images/song1.jpg" class="song-image" />
+                        <h3>Shape Of You</h3>
+                        <p>Ed Sheeran</p>
+                        <button class="play-btn" onclick="playSong('/songs/song1.mp3', 'Shape Of You', 'Ed Sheeran', '/images/song1.jpg')">▶ Play</button>
+                    </div>
+
+                    <div class="song-card">
+                        <div class="heart-btn"
+                             data-song-id="2"
+                             onclick="toggleFavorite(this,2)">
+
+                            ♡
+
+                        </div>
+                        <img src="~/images/song2.jpg" class="song-image" />
+                        <h3>Perfect</h3>
+                        <p>Ed Sheeran</p>
+                        <button class="play-btn" onclick="playSong('/songs/song2.mp3', 'Perfect', 'Ed Sheeran', '/images/song2.jpg')">▶ Play</button>
+                    </div>
+
+                    <div class="song-card">
+                        <div class="heart-btn"
+                             data-song-id="3"
+                             onclick="toggleFavorite(this,3)">
+
+                            ♡
+
+                        </div>
+                        <img src="~/images/song3.jpg" class="song-image" />
+                        <h3>Believer</h3>
+                        <p>Imagine Dragons</p>
+                        <button class="play-btn" onclick="playSong('/songs/song3.mp3', 'Believer', 'Imagine Dragons', '/images/song3.jpg')">▶ Play</button>
+                    </div>
+
+                    <div class="song-card">
+                        <div class="heart-btn"
+                             data-song-id="4"
+                             onclick="toggleFavorite(this,4)">
+
+                            ♡
+
+                        </div>
+                        <img src="~/images/song4.jpg" class="song-image" />
+                        <h3>Blinding Lights</h3>
+                        <p>The Weeknd</p>
+                        <button class="play-btn" onclick="playSong('/songs/song4.mp3', 'Blinding Lights', 'The Weeknd', '/images/song4.jpg')">▶ Play</button>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- Artists -->
+        <div class="dashboard-section">
+            <div class="section-header">
+
+                <h2>Popular Artists</h2>
+
+                <div class="nav-buttons">
+                    <button onclick="slideLeft('artistSlider')" class="nav-btn">❮</button>
+                    <button onclick="slideRight('artistSlider')" class="nav-btn">❯</button>
+                </div>
+            </div>
+            <div class="slider-wrapper">
+
+                <div class="slider-container" id="artistSlider">
+
+                    <div class="artist-card" onclick="location.href='/Home/ArtistSongs?artist=Ed Sheeran'">
+                        <img src="~/images/artist1.jpg" class="artist-image" />
+                        <h3>Ed Sheeran</h3>
+                    </div>
+
+                    <div class="artist-card" onclick="location.href='/Home/ArtistSongs?artist=The Weeknd'">
+                        <img src="~/images/artist2.jpg" class="artist-image" />
+                        <h3>The Weeknd</h3>
+                    </div>
+
+                    <div class="artist-card" onclick="location.href='/Home/ArtistSongs?artist=Dua Lipa'">
+                        <img src="~/images/artist3.jpg" class="artist-image" />
+                        <h3>Dua Lipa</h3>
+                    </div>
+
+                    <div class="artist-card" onclick="location.href='/Home/ArtistSongs?artist=Charlie Puth'">
+                        <img src="~/images/artist4.jpg" class="artist-image" />
+                        <h3>Charlie Puth</h3>
+                    </div>
+
+                    <div class="artist-card" onclick="location.href='/Home/ArtistSongs?artist=Alan Walker'">
+                        <img src="~/images/artist5.jpg" class="artist-image" />
+                        <h3>Alan Walker</h3>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+<!-- LOGIN POPUP -->
+
+<div class="login-popup"
+     id="loginPopup">
+
+    <div class="login-popup-content">
+
+        <img src="/images/loginmusic.png"
+             class="popup-image" />
+
+        <h1>
+            Start listening with Spotify
+        </h1>
+
+        <p>
+            Login to play your favorite songs 🎵
+        </p>
+
+        <button class="popup-login-btn"
+                onclick="window.location.href='/Account/Login'">
+
+            Login
+
+        </button>
+
+        <button class="popup-close-btn"
+                onclick="closePopup()">
+
+            Close
+
+        </button>
+
+    </div>
+
+</div>
+<!-- LOADER -->
+
+<div id="loader"
+     style="
+     position:fixed;
+     top:0;
+     left:0;
+     width:100%;
+     height:100%;
+     background:rgba(0,0,0,0.85);
+     display:none;
+     justify-content:center;
+     align-items:center;
+     z-index:999999;">
+
+    <div style="
+         width:55px;
+         height:55px;
+         border:5px solid #333;
+         border-top:5px solid #1DB954;
+         border-radius:50%;
+         animation:spin 1s linear infinite;">
+    </div>
+
+</div>
+
+
+<script>
+
+    let isLoggedIn = false;
+
+    @if (Context.Session.GetString("UserName") != null)
+    {
+        <text>
+            isLoggedIn = true;
+        </text>
+    }
+
+</script>
+<script>
+
+    let currentUserId = 0;
+
+    @if (Context.Session.GetInt32("UserId") != null)
+    {
+            <text>
+
+                currentUserId =
+                @Context.Session.GetInt32("UserId");
+
+            </text>
+    }
+
+</script>
+<script src="~/js/spotify.js"></script>

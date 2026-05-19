@@ -1,0 +1,124 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+  background: black;
+}
+
+.login-btn-top {
+    background: #1db954;
+    color: white !important;
+    padding: 10px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.user-profile {
+    position: relative;
+    cursor: pointer;
+}
+
+.user-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #1db954;
+}
+
+.user-dropdown {
+    position: absolute;
+    top: 55px;
+    right: 0;
+    background: #181818;
+    width: 180px;
+    padding: 15px;
+    border-radius: 12px;
+    display: none;
+    z-index: 999;
+}
+
+    .user-dropdown p {
+        color: white;
+        margin-bottom: 10px;
+    }
+
+    .user-dropdown a {
+        color: #1db954;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+.user-profile:hover .user-dropdown {
+    display: block;
+}
+
+.navbar-brand img {
+    width: 75px;
+    height: 45px;
+    object-fit: contain;
+}
+
+.user-section {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.top-nav-btn {
+    background: #1db954;
+    color: white !important;
+    padding: 10px 22px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    border: none;
+}
+
+.logout-btn {
+    background: #1db954;
+}
+
+.user-profile {
+    position: relative;
+    cursor: pointer;
+}
+.search-box {
+    margin-left: 20px;
+}
+
+    .search-box input {
+        width: 270px;
+        height: 44px;
+        border: 2px solid #1db954;
+        outline: none;
+        border-radius: 30px;
+        background: #121212;
+        color: white;
+        padding: 0 20px;
+        font-size: 14px;
+        box-shadow: 0 0 10px rgba(29, 185, 84, 0.4);
+    }
+
+        .search-box input::placeholder {
+            color: #b3b3b3;
+        }

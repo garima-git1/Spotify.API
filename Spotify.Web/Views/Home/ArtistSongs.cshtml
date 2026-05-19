@@ -1,0 +1,1512 @@
+﻿@using Microsoft.AspNetCore.Http
+<link href="~/css/dashboard.css" rel="stylesheet" />
+
+<div class="main-content">
+    <div class="dashboard-section">
+        <a href="/Home/Index" class="back-btn">
+
+            ← Back to Dashboard
+
+        </a>
+        <h1 class="welcome-text section-title">
+            @ViewBag.Artist Songs 🎵
+        </h1>
+    
+        <div class="artist-song-grid">
+
+            @if (ViewBag.Artist == "Ed Sheeran")
+            {
+
+                <!-- SONG 1 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                         data-song-id="1"
+                         onclick="toggleFavorite(this,1)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/song1.jpg"
+                         class="song-image" />
+
+                    <h3>Shape Of You</h3>
+
+                    <p>Ed Sheeran</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                                '/songs/song1.mp3',
+                                'Shape Of You',
+                                'Ed Sheeran',
+                                '/images/song1.jpg'
+                                )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+
+                <!-- SONG 2 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                         data-song-id="2"
+                         onclick="toggleFavorite(this,2)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/song2.jpg"
+                         class="song-image" />
+
+                    <h3>Perfect</h3>
+
+                    <p>Ed Sheeran</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                                '/songs/song2.mp3',
+                                'Perfect',
+                                'Ed Sheeran',
+                                '/images/song2.jpg'
+                                )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+                <!-- SONG 3 -->
+                <div class="song-card">
+                    <div class="heart-btn"
+                         data-song-id="11"
+                         onclick="toggleFavorite(this,11)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/song11.jpg"
+                         class="song-image" />
+
+                    <h3>Photograph</h3>
+
+                    <p>Ed Sheeran</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                    '/songs/song11.mp3',
+                    'Photograph',
+                    'Ed Sheeran',
+                    '/images/song11.jpg'
+                    )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+
+                <!-- SONG 4 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                         data-song-id="12"
+                         onclick="toggleFavorite(this,12)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/song12.jpg"
+                         class="song-image" />
+
+                    <h3>Thinking Out Loud</h3>
+
+                    <p>Ed Sheeran</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                    '/songs/song12.mp3',
+                    'Thinking Out Loud',
+                    'Ed Sheeran',
+                    '/images/song12.jpg'
+                    )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+
+                <!-- SONG 5 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                         data-song-id="13"
+                         onclick="toggleFavorite(this,13)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/song13.jpg"
+                         class="song-image" />
+
+                    <h3>Bad Habits</h3>
+
+                    <p>Ed Sheeran</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                    '/songs/song13.mp3',
+                    'Bad Habits',
+                    'Ed Sheeran',
+                    '/images/song13.jpg'
+                    )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+
+                <!-- SONG 6 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                         data-song-id="14"
+                         onclick="toggleFavorite(this,14)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/song14.jpg"
+                         class="song-image" />
+
+                    <h3>Castle On The Hill</h3>
+
+                    <p>Ed Sheeran</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                    '/songs/song14.mp3',
+                    'Castle On The Hill',
+                    'Ed Sheeran',
+                    '/images/song14.jpg'
+                    )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+
+                <!-- SONG 7 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                         data-song-id="15"
+                         onclick="toggleFavorite(this,15)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/song15.jpg"
+                         class="song-image" />
+
+                    <h3>Shivers</h3>
+
+                    <p>Ed Sheeran</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                    '/songs/song15.mp3',
+                    'Shivers',
+                    'Ed Sheeran',
+                    '/images/song15.jpg'
+                    )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+            }
+
+            @if (ViewBag.Artist == "The Weeknd")
+            {
+
+                <!-- SONG 1 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                         data-song-id="4"
+                         onclick="toggleFavorite(this,4)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/song4.jpg"
+                         class="song-image" />
+
+                    <h3>Blinding Lights</h3>
+
+                    <p>The Weeknd</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                                '/songs/song4.mp3',
+                                'Blinding Lights',
+                                'The Weeknd',
+                                '/images/song4.jpg'
+                                )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+
+                <!-- SONG 2 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                         data-song-id="16"
+                         onclick="toggleFavorite(this,16)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/weeknd2.jpg"
+                         class="song-image" />
+
+                    <h3>Save Your Tears</h3>
+
+                    <p>The Weeknd</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                        '/songs/weeknd2.mp3',
+                        'Save Your Tears',
+                        'The Weeknd',
+                        '/images/weeknd2.jpg'
+                        )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+
+                <!-- SONG 3 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                         data-song-id="17"
+                         onclick="toggleFavorite(this,17)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/weeknd3.jpg"
+                         class="song-image" />
+
+                    <h3>Starboy</h3>
+
+                    <p>The Weeknd</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                        '/songs/weeknd3.mp3',
+                        'Starboy',
+                        'The Weeknd',
+                        '/images/weeknd3.jpg'
+                        )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+
+                <!-- SONG 4 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                         data-song-id="18"
+                         onclick="toggleFavorite(this,18)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/weeknd4.jpg"
+                         class="song-image" />
+
+                    <h3>Die For You</h3>
+
+                    <p>The Weeknd</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                        '/songs/weeknd4.mp3',
+                        'Die For You',
+                        'The Weeknd',
+                        '/images/weeknd4.jpg'
+                        )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+
+                <!-- SONG 5 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                         data-song-id="19"
+                         onclick="toggleFavorite(this,19)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/weeknd5.jpg"
+                         class="song-image" />
+
+                    <h3>Reminder</h3>
+
+                    <p>The Weeknd</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                        '/songs/weeknd5.mp3',
+                        'Reminder',
+                        'The Weeknd',
+                        '/images/weeknd5.jpg'
+                        )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+
+                <!-- SONG 6 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                         data-song-id="20"
+                         onclick="toggleFavorite(this,20)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/weeknd6.jpg"
+                         class="song-image" />
+
+                    <h3>Call Out My Name</h3>
+
+                    <p>The Weeknd</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                        '/songs/weeknd6.mp3',
+                        'Call Out My Name',
+                        'The Weeknd',
+                        '/images/weeknd6.jpg'
+                        )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+
+                <!-- SONG 7 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                         data-song-id="21"
+                         onclick="toggleFavorite(this,21)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/weeknd7.jpg"
+                         class="song-image" />
+
+                    <h3>Often</h3>
+
+                    <p>The Weeknd</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                        '/songs/weeknd7.mp3',
+                        'Often',
+                        'The Weeknd',
+                        '/images/weeknd7.jpg'
+                        )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+
+                <!-- SONG 8 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                         data-song-id="22"
+                         onclick="toggleFavorite(this,22)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/weeknd8.jpg"
+                         class="song-image" />
+
+                    <h3>The Hills</h3>
+
+                    <p>The Weeknd</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                        '/songs/weeknd8.mp3',
+                        'The Hills',
+                        'The Weeknd',
+                        '/images/weeknd8.jpg'
+                        )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+
+                <!-- SONG 9 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                         data-song-id="23"
+                         onclick="toggleFavorite(this,23)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/weeknd9.jpg"
+                         class="song-image" />
+
+                    <h3>Earned It</h3>
+
+                    <p>The Weeknd</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                        '/songs/weeknd9.mp3',
+                        'Earned It',
+                        'The Weeknd',
+                        '/images/weeknd9.jpg'
+                        )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+
+                <!-- SONG 10 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                         data-song-id="24"
+                         onclick="toggleFavorite(this,24)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/weeknd10.jpg"
+                         class="song-image" />
+
+                    <h3>After Hours</h3>
+
+                    <p>The Weeknd</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                        '/songs/weeknd10.mp3',
+                        'After Hours',
+                        'The Weeknd',
+                        '/images/weeknd10.jpg'
+                        )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+            }
+
+            @if (ViewBag.Artist == "Dua Lipa")
+            {
+
+                <!-- SONG 1 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                         data-song-id="8"
+                         onclick="toggleFavorite(this,8)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/song8.jpg"
+                            class="song-image" />
+
+                    <h3>Levitating</h3>
+
+                    <p>Dua Lipa</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                    '/songs/song8.mp3',
+                    'Levitating',
+                    'Dua Lipa',
+                    '/images/song8.jpg'
+                    )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+
+                <!-- SONG 2 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                        data-song-id="25"
+                         onclick="toggleFavorite(this,25)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/dua2.jpg"
+                            class="song-image" />
+
+                    <h3>Dont Start Now</h3>
+
+                    <p>Dua Lipa</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                    '/songs/dua2.mp3',
+                    'Dont Start Now',
+                    'Dua Lipa',
+                    '/images/dua2.jpg'
+                    )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+
+                <!-- SONG 3 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                        data-song-id="26"
+                         onclick="toggleFavorite(this,26)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/dua3.jpg"
+                            class="song-image" />
+
+                    <h3>New Rules</h3>
+
+                    <p>Dua Lipa</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                    '/songs/dua3.mp3',
+                    'New Rules',
+                    'Dua Lipa',
+                    '/images/dua3.jpg'
+                    )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+
+                <!-- SONG 4 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                         data-song-id="27"
+                         onclick="toggleFavorite(this,27)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/dua4.jpg"
+                            class="song-image" />
+
+                    <h3>Physical</h3>
+
+                    <p>Dua Lipa</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                    '/songs/dua4.mp3',
+                    'Physical',
+                    'Dua Lipa',
+                    '/images/dua4.jpg'
+                    )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+
+                <!-- SONG 5 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                         data-song-id="28"
+                         onclick="toggleFavorite(this,28)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/dua5.jpg"
+                            class="song-image" />
+
+                    <h3>Break My Heart</h3>
+
+                    <p>Dua Lipa</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                    '/songs/dua5.mp3',
+                    'Break My Heart',
+                    'Dua Lipa',
+                    '/images/dua5.jpg'
+                    )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+
+                <!-- SONG 6 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                         data-song-id="29"
+                         onclick="toggleFavorite(this,29)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/dua6.jpg"
+                            class="song-image" />
+
+                    <h3>IDGAF</h3>
+
+                    <p>Dua Lipa</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                    '/songs/dua6.mp3',
+                    'IDGAF',
+                    'Dua Lipa',
+                    '/images/dua6.jpg'
+                    )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+
+                <!-- SONG 7 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                         data-song-id="30"
+                         onclick="toggleFavorite(this,30)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/dua7.jpg"
+                            class="song-image" />
+
+                    <h3>Love Again</h3>
+
+                    <p>Dua Lipa</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                    '/songs/dua7.mp3',
+                    'Love Again',
+                    'Dua Lipa',
+                    '/images/dua7.jpg'
+                    )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+            }
+
+            @if (ViewBag.Artist == "Charlie Puth")
+            {
+                <!-- SONG 1 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                         data-song-id="7"
+                         onclick="toggleFavorite(this,7)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/song7.jpg"
+                         class="song-image" />
+
+                    <h3>Attention</h3>
+
+                    <p>Charlie Puth</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                            '/songs/song7.mp3',
+                            'Attention',
+                            'Charlie Puth',
+                            '/images/song7.jpg'
+                            )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+
+                <!-- SONG 2 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                         data-song-id="31"
+                         onclick="toggleFavorite(this,31)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/charlie2.jpg"
+                         class="song-image" />
+
+                    <h3>We Dont Talk Anymore</h3>
+
+                    <p>Charlie Puth</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                            '/songs/charlie2.mp3',
+                            'We Dont Talk Anymore',
+                            'Charlie Puth',
+                            '/images/charlie2.jpg'
+                            )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+
+                <!-- SONG 3 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                         data-song-id="32"
+                         onclick="toggleFavorite(this,32)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/charlie3.jpg"
+                         class="song-image" />
+
+                    <h3>One Call Away</h3>
+
+                    <p>Charlie Puth</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                            '/songs/charlie3.mp3',
+                            'One Call Away',
+                            'Charlie Puth',
+                            '/images/charlie3.jpg'
+                            )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+
+                <!-- SONG 4 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                         data-song-id="33"
+                         onclick="toggleFavorite(this,33)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/charlie4.jpg"
+                         class="song-image" />
+
+                    <h3>Left And Right</h3>
+
+                    <p>Charlie Puth</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                            '/songs/charlie4.mp3',
+                            'Left And Right',
+                            'Charlie Puth',
+                            '/images/charlie4.jpg'
+                            )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+
+                <!-- SONG 5 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                         data-song-id="34"
+                         onclick="toggleFavorite(this,34)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/charlie5.jpg"
+                         class="song-image" />
+
+                    <h3>Light Switch</h3>
+
+                    <p>Charlie Puth</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                            '/songs/charlie5.mp3',
+                            'Light Switch',
+                            'Charlie Puth',
+                            '/images/charlie5.jpg'
+                            )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+
+                <!-- SONG 6 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                        data-song-id="35"
+                         onclick="toggleFavorite(this,35)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/charlie6.jpg"
+                         class="song-image" />
+
+                    <h3>How Long</h3>
+
+                    <p>Charlie Puth</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                            '/songs/charlie6.mp3',
+                            'How Long',
+                            'Charlie Puth',
+                            '/images/charlie6.jpg'
+                            )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+
+                <!-- SONG 7 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                         data-song-id="36"
+                         onclick="toggleFavorite(this,36)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/charlie7.jpg"
+                         class="song-image" />
+
+                    <h3>Dangerously</h3>
+
+                    <p>Charlie Puth</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                            '/songs/charlie7.mp3',
+                            'Dangerously',
+                            'Charlie Puth',
+                            '/images/charlie7.jpg'
+                            )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+
+                <!-- SONG 8 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                         data-song-id="37"
+                         onclick="toggleFavorite(this,37)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/charlie8.jpg"
+                         class="song-image" />
+
+                    <h3>Cheating On You</h3>
+
+                    <p>Charlie Puth</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                            '/songs/charlie8.mp3',
+                                'Cheating On You',
+                            'Charlie Puth',
+                            '/images/charlie8.jpg'
+                            )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+            }
+            @if (ViewBag.Artist == "Alan Walker")
+            {
+                <!-- SONG 1 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                         data-song-id="6"
+                         onclick="toggleFavorite(this,6)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/song6.jpg"
+                            class="song-image" />
+
+                    <h3>Faded</h3>
+
+                    <p>Alan Walker</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                    '/songs/song6.mp3',
+                    'Faded',
+                    'Alan Walker',
+                    '/images/song6.jpg'
+                    )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+
+                <!-- SONG 2 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                         data-song-id="38"
+                         onclick="toggleFavorite(this,38)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/alan2.jpg"
+                            class="song-image" />
+
+                    <h3>Alone</h3>
+
+                    <p>Alan Walker</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                    '/songs/alan2.mp3',
+                    'Alone',
+                    'Alan Walker',
+                    '/images/alan2.jpg'
+                    )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+
+                <!-- SONG 3 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                         data-song-id="39"
+                         onclick="toggleFavorite(this,39)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/alan3.jpg"
+                            class="song-image" />
+
+                    <h3>Darkside</h3>
+
+                    <p>Alan Walker</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                    '/songs/alan3.mp3',
+                    'Darkside',
+                    'Alan Walker',
+                    '/images/alan3.jpg'
+                    )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+
+                <!-- SONG 4 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                         data-song-id="40"
+                         onclick="toggleFavorite(this,40)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/alan4.jpg"
+                            class="song-image" />
+
+                    <h3>Sing Me To Sleep</h3>
+
+                    <p>Alan Walker</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                    '/songs/alan4.mp3',
+                    'Sing Me To Sleep',
+                    'Alan Walker',
+                    '/images/alan4.jpg'
+                    )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+
+                <!-- SONG 5 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                         data-song-id="41"
+                         onclick="toggleFavorite(this,41)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/alan5.jpg"
+                            class="song-image" />
+
+                    <h3>The Spectre</h3>
+
+                    <p>Alan Walker</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                    '/songs/alan5.mp3',
+                    'The Spectre',
+                    'Alan Walker',
+                    '/images/alan5.jpg'
+                    )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+
+                <!-- SONG 6 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                         data-song-id="42"
+                         onclick="toggleFavorite(this,42)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/alan6.jpg"
+                            class="song-image" />
+
+                    <h3>On My Way</h3>
+
+                    <p>Alan Walker</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                    '/songs/alan6.mp3',
+                    'On My Way',
+                    'Alan Walker',
+                    '/images/alan6.jpg'
+                    )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+
+                <!-- SONG 7 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                         data-song-id="43"
+                         onclick="toggleFavorite(this,43)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/alan7.jpg"
+                            class="song-image" />
+
+                    <h3>Play</h3>
+
+                    <p>Alan Walker</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                    '/songs/alan7.mp3',
+                    'Play',
+                    'Alan Walker',
+                    '/images/alan7.jpg'
+                    )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+
+                <!-- SONG 8 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                         data-song-id="44"
+                         onclick="toggleFavorite(this,44)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/alan8.jpg"
+                            class="song-image" />
+
+                    <h3>Heading Home</h3>
+
+                    <p>Alan Walker</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                    '/songs/alan8.mp3',
+                    'Heading Home',
+                    'Alan Walker',
+                    '/images/alan8.jpg'
+                    )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+
+                <!-- SONG 9 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                         data-song-id="45"
+                         onclick="toggleFavorite(this,45)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/alan9.jpg"
+                            class="song-image" />
+
+                    <h3>Diamond Heart</h3>
+
+                    <p>Alan Walker</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                    '/songs/alan9.mp3',
+                    'Diamond Heart',
+                    'Alan Walker',
+                    '/images/alan9.jpg'
+                    )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+
+                <!-- SONG 10 -->
+
+                <div class="song-card">
+                    <div class="heart-btn"
+                         data-song-id="46"
+                         onclick="toggleFavorite(this,46)">
+
+                        ♡
+
+                    </div>
+                    <img src="~/images/alan10.jpg"
+                            class="song-image" />
+
+                    <h3>Lily</h3>
+
+                    <p>Alan Walker</p>
+
+                    <button class="play-btn"
+                            onclick="playSong(
+                    '/songs/alan10.mp3',
+                    'Lily',
+                    'Alan Walker',
+                    '/images/alan10.jpg'
+                    )">
+
+                        ▶ Play
+
+                    </button>
+
+                </div>
+
+            }
+
+        </div>
+    </div>
+</div>
+
+<!-- Bottom Music Player -->
+
+<div class="music-player" id="musicPlayer">
+
+    <!-- Left -->
+
+    <div class="player-left">
+
+        <img src="~/images/song1.jpg"
+             id="playerImage"
+             class="player-image" />
+
+        <div>
+
+            <h4 id="playerSongName">
+                No Song
+            </h4>
+
+            <p id="playerArtistName">
+                Artist
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Center -->
+
+    <div class="player-center">
+
+        <div class="controls">
+
+            <button onclick="previousSong()" class="control-btn">
+                ⏮
+            </button>
+
+            <button onclick="togglePlay()"
+                    class="play-main-btn"
+                    id="playPauseBtn">
+                ⏸
+            </button>
+
+            <button onclick="nextSong()" class="control-btn">
+                ⏭
+            </button>
+
+        </div>
+
+        <div class="progress-container">
+            <div class="volume-container">
+
+                <button id="muteBtn"
+                        class="mute-btn">
+
+                    🔊
+
+                </button>
+
+                <input type="range"
+                       id="volumeBar"
+                       min="0"
+                       max="100"
+                       value="100">
+
+            </div>
+            <span id="currentTime">0:00</span>
+
+            <input type="range"
+                   id="progressBar"
+                   value="0"
+                   min="0"
+                   max="100" />
+
+            <span id="duration">0:00</span>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- LOGIN POPUP -->
+
+<div class="login-popup"
+     id="loginPopup">
+
+    <div class="login-popup-content">
+
+        <img src="/images/loginmusic.png"
+             class="popup-image" />
+
+        <h1>
+            Start listening with Spotify
+        </h1>
+
+        <p>
+            Login to play your favorite songs 🎵
+        </p>
+
+        <button class="popup-login-btn"
+                onclick="window.location.href='/Account/Login'">
+
+            Login
+
+        </button>
+
+        <button class="popup-close-btn"
+                onclick="closePopup()">
+
+            Close
+
+        </button>
+
+    </div>
+
+</div>
+<div id="noRecordFound"
+     class="no-record">
+
+    No Record Found
+
+</div>
+<!-- LOADER -->
+
+<div id="loader"
+     style="
+     position:fixed;
+     top:0;
+     left:0;
+     width:100%;
+     height:100%;
+     background:rgba(0,0,0,0.85);
+     display:none;
+     justify-content:center;
+     align-items:center;
+     z-index:999999;">
+
+    <div style="
+         width:55px;
+         height:55px;
+         border:5px solid #333;
+         border-top:5px solid #1DB954;
+         border-radius:50%;
+         animation:spin 1s linear infinite;">
+    </div>
+
+</div>
+<script>
+
+    let isLoggedIn = false;
+
+    @if (Context.Session.GetString("UserName") != null)
+    {
+        <text>
+            isLoggedIn = true;
+        </text>
+    }
+
+</script>
+<script>
+
+    let currentUserId = 0;
+
+    @if (Context.Session.GetInt32("UserId") != null)
+    {
+            <text>
+
+                currentUserId =
+                @Context.Session.GetInt32("UserId");
+
+            </text>
+    }
+
+</script>
+<script src="~/js/spotify.js"></script>

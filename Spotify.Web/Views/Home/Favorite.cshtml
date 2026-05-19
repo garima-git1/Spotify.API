@@ -1,0 +1,159 @@
+﻿@using Microsoft.AspNetCore.Http
+@{
+    ViewData["Title"] = "Favorites";
+}
+<link href="~/css/dashboard.css" rel="stylesheet" />
+
+<div class="dashboard">
+
+    <div class="favorite-container">
+        <a href="/Home/Index" class="back-btn">
+
+            ← Back to Dashboard
+
+        </a>
+        <h1 class="favorite-heading">
+
+            Your Favorite Songs ❤️
+
+        </h1>
+
+        <div id="favoriteSongs"
+             class="favorite-list">
+        </div>
+
+    </div>
+
+    <div class="music-player" id="musicPlayer">
+
+        <!-- Left -->
+
+        <div class="player-left">
+
+            <img src="~/images/song1.jpg"
+                 id="playerImage"
+                 class="player-image" />
+
+            <div>
+
+                <h4 id="playerSongName">
+                    No Song
+                </h4>
+
+                <p id="playerArtistName">
+                    Artist
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Center -->
+
+        <div class="player-center">
+
+            <div class="controls">
+
+                <button onclick="previousSong()" class="control-btn">
+                    ⏮
+                </button>
+
+                <button onclick="togglePlay()"
+                        class="play-main-btn"
+                        id="playPauseBtn">
+                    ⏸
+                </button>
+
+                <button onclick="nextSong()" class="control-btn">
+                    ⏭
+                </button>
+
+            </div>
+
+            <div class="progress-container">
+                <div class="volume-container">
+
+                    <button id="muteBtn"
+                            class="mute-btn">
+
+                        🔊
+
+                    </button>
+
+                    <input type="range"
+                           id="volumeBar"
+                           min="0"
+                           max="100"
+                           value="100">
+
+                </div>
+                <span id="currentTime">0:00</span>
+
+                <input type="range"
+                       id="progressBar"
+                       value="0"
+                       min="0"
+                       max="100" />
+
+                <span id="duration">0:00</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- LOADER -->
+
+<div id="loader"
+     style="
+     position:fixed;
+     top:0;
+     left:0;
+     width:100%;
+     height:100%;
+     background:rgba(0,0,0,0.85);
+     display:none;
+     justify-content:center;
+     align-items:center;
+     z-index:999999;">
+
+    <div style="
+         width:55px;
+         height:55px;
+         border:5px solid #333;
+         border-top:5px solid #1DB954;
+         border-radius:50%;
+         animation:spin 1s linear infinite;">
+    </div>
+
+</div>
+<script>
+
+    let isLoggedIn = false;
+
+    @if (Context.Session.GetString("UserName") != null)
+    {
+            <text>
+                isLoggedIn = true;
+            </text>
+    }
+
+</script>
+<script>
+
+    let currentUserId = 0;
+
+    @if (Context.Session.GetInt32("UserId") != null)
+    {
+                <text>
+
+                    currentUserId =
+                    @Context.Session.GetInt32("UserId");
+
+                </text>
+    }
+
+</script>
+<script src="~/js/spotify.js"></script>
